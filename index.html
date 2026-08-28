@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JSD HUNTER — พลิกชีวิตด้วยกราฟ</title>
+<meta name="theme-color" content="#060B14">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JSD HUNTER">
+<style>
+  :root{
+    --void:#060B14; --panel:#0F1B2E; --panel-2:#16263D; --line:#22334D;
+    --gold:#C9A227; --gold-bright:#E8C766; --blue:#3E8EDE; --rose:#D9534F;
+    --text:#E7EDF5; --muted:#8A9AB5;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--void);color:var(--text);font-family:var(--mono);line-height:1.7;
+    background-image:
+      radial-gradient(circle at 12% -8%, rgba(62,142,222,0.16), transparent 42%),
+      radial-gradient(circle at 100% 4%, rgba(201,162,39,0.10), transparent 38%);
+  }
+  h1,h2,h3{font-family:var(--display);letter-spacing:.01em;margin:0 0 .5em;}
+  a{color:var(--blue);}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Cover ---------- */
+  .cover{min-height:92vh;min-height:92dvh;display:flex;flex-direction:column;justify-content:center;padding:60px 0 30px;border-bottom:1px solid var(--line);position:relative;}
+  .cover-mark{width:56px;height:56px;border-radius:14px;background:linear-gradient(145deg,var(--gold-bright),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:#1a1200;font-size:22px;margin-bottom:22px;}
+  .eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:10px;}
+  .cover h1{font-size:clamp(34px,7vw,58px);line-height:1.1;color:#fff;}
+  .cover h1 .accent{color:var(--gold-bright);display:block;}
+  .cover p.lede{color:var(--muted);font-size:15px;max-width:56ch;margin-top:18px;}
+  .cover .scrolldown{margin-top:40px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+  .cover .scrolldown::after{content:"↓";animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+  /* ---------- Feature grid ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:8px;}
+  .feat-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;}
+  .feat-card .ic{font-size:20px;margin-bottom:10px;}
+  .feat-card h3{font-size:14px;color:#fff;margin-bottom:6px;}
+  .feat-card p{font-size:12.5px;color:var(--muted);margin:0;}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0;border-bottom:1px solid var(--line);}
+  .kicker{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .kicker .num{font-family:var(--display);font-weight:700;color:var(--gold);font-size:13px;border:1px solid var(--gold);border-radius:999px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .kicker h2{font-size:19px;color:#fff;}
+  .kicker .lesson-tag{margin-left:auto;font-family:var(--display);font-size:10px;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:2px 9px;letter-spacing:.05em;}
+
+  .fib-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+  .fib-table th,.fib-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
+  .fib-table th{color:var(--gold-bright);font-family:var(--display);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;}
+  .fib-table tr.highlight td{color:var(--gold-bright);font-weight:600;}
+
+  .step{display:flex;gap:16px;margin-bottom:22px;}
+  .step:last-child{margin-bottom:0;}
+  .step .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px;flex:none;}
+  .step h3{font-size:15px;color:#fff;margin-bottom:6px;}
+  .step p{color:var(--muted);font-size:13.5px;margin:0;}
+  .step p + p{margin-top:8px;}
+  .step ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;}
+  .step li{margin-bottom:4px;}
+  .step b{color:var(--text);}
+
+  .zone-bar{display:flex;border-radius:10px;overflow:hidden;margin:16px 0;font-family:var(--display);font-size:12px;font-weight:600;text-align:center;}
+  .zone-bar div{padding:10px 0;}
+  .zone-bar .premium{flex:1;background:rgba(217,83,79,.16);color:var(--rose);}
+  .zone-bar .discount{flex:1;background:rgba(62,142,222,.16);color:var(--blue);}
+
+  .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px;}
+  .tp-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .tp-card .tag{font-family:var(--display);font-size:11px;color:var(--gold-bright);letter-spacing:.06em;text-transform:uppercase;}
+  .tp-card p{color:var(--muted);font-size:13px;margin:8px 0 0;}
+
+  .checklist{list-style:none;margin:0;padding:0;}
+  .checklist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .box{width:18px;height:18px;border:1px solid var(--gold);border-radius:5px;flex:none;margin-top:2px;}
+  .checklist b{color:#fff;}
+  .checklist span.desc{color:var(--muted);}
+
+  footer{padding:36px 0 60px;}
+  .disclaimer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:12px;color:var(--muted);line-height:1.7;}
+  .disclaimer b{color:var(--gold-bright);}
+  .foot-note{margin-top:18px;font-size:11.5px;color:var(--muted);text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ Cover ============ -->
+  <section class="cover" style="border-bottom:none;">
+    <div class="cover-mark">JH</div>
+    <div class="eyebrow">JSD HUNTER · SMART MONEY + ICT</div>
+    <h1>พลิกชีวิตด้วยกราฟ<span class="accent">เรียนรู้ก่อนเข้าเทรดทุกครั้ง</span></h1>
+    <p class="lede">บทเรียนครบทุกขั้นตอนของระบบ SMC + ICT ผสาน Fibonacci OTE ตั้งแต่การตั้งค่าเครื่องมือ
+    ไปจนถึงเช็คลิสต์สุดท้ายก่อนกดออเดอร์ อ่านจบ เลื่อนดูกราฟจริง แล้วเช็คตัวเองทุกข้อก่อนเข้าเทรด</p>
+    <div class="scrolldown">เลื่อนลงเพื่อเริ่มบทเรียน</div>
+  </section>
+
+  <!-- ============ Features ============ -->
+  <section>
+    <div class="kicker"><h2>คุณสมบัติ</h2></div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="ic">📖</div><h3>บทเรียนครบทุกขั้นตอน</h3><p>ตั้งแต่ตั้งค่า Fibonacci ไปจนถึงจุดเข้า-ออก อธิบายเป็นลำดับเดียวกับที่ใช้จริงหน้างาน</p></div>
+      <div class="feat-card"><div class="ic">✅</div><h3>เช็คลิสต์ก่อนเข้าเทรด</h3><p>5 ข้อต้องผ่านครบก่อนกดออเดอร์ทุกครั้ง กันเข้าไม้ตามอารมณ์</p></div>
+      <div class="feat-card"><div class="ic">📶</div><h3>ใช้งานออฟไลน์ได้</h3><p>เปิดอ่านบทเรียนซ้ำได้แม้ไม่มีเน็ต หลังติดตั้งครั้งแรก</p></div>
+      <div class="feat-card"><div class="ic">📲</div><h3>ติดตั้งเป็นแอปได้ทันที</h3><p>เพิ่มลงหน้าจอโฮม เปิดเต็มจอเหมือนแอปทั่วไป ไม่ต้องผ่าน App Store</p></div>
+    </div>
+  </section>
+
+  <!-- ============ Lesson 1 ============ -->
+  <section id="fib">
+    <div class="kicker"><span class="num">1</span><h2>ตั้งค่าเครื่องมือ — Fibonacci OTE</h2><span class="lesson-tag">บทที่ 1</span></div>
+    <p style="color:var(--muted);font-size:13.5px;">สไตล์ ICT ไม่ใช้สัดส่วนฟิโบมาตรฐานทั้งหมด แต่ตั้งเพื่อหา Premium / Discount Zone และจุด OTE
+    (Optimal Trade Entry) ซึ่งเป็นจุดที่รายใหญ่ได้ต้นทุนถูกที่สุด</p>
+    <table class="fib-table">
+      <tr><th>Level</th><th>ความหมาย</th></tr>
+      <tr><td>0.0</td><td>จุดสูงสุด / ต่ำสุดของ Swing</td></tr>
+      <tr><td>0.5</td><td>Equilibrium — เส้นแบ่งครึ่งความสมดุล</td></tr>
+      <tr class="highlight"><td>0.618</td><td>OTE Level 1</td></tr>
+      <tr class="highlight"><td>0.705</td><td>OTE Level 2 — จุดกึ่งกลางที่คมที่สุดของ ICT</td></tr>
+      <tr class="highlight"><td>0.79</td><td>OTE Level 3</td></tr>
+      <tr><td>1.0</td><td>จุดเริ่มต้นของรอบ</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ Lesson 2 ============ -->
+  <section id="topdown">
+    <div class="kicker"><span class="num">2</span><h2>Top-Down Analysis: TF ใหญ่ → TF 5 นาที</h2><span class="lesson-tag">บทที่ 2</span></div>
+    <p style="color:var(--muted);font-size:13.5px;margin-bottom:22px;">ตัวอย่างแผนเข้าเทรดฝั่ง BUY (Bullish Setup):</p>
+
+    <div class="step">
+      <div class="dot"></div>
+      <div>
+        <h3>ขั้นตอนที่ 1 · หาโครงสร้างและ Liquidity ใน TF ใหญ่ (H4/H1)</h3>
+        <p>ดูเทรนด์หลัก: มองหาโครงสร้างขาขึ้นชัดเจน มี BOS (Break of Structure) ต่อเนื่อง</p>
+        <ul>
+          <li><b>Sell Side Liquidity (SSL):</b> แนวรับเดิม, Equal Lows ที่รายย่อยตั้ง Stop Loss หนาแน่น</li>
+          <li><b>Fair Value Gap (FVG):</b> ช่องว่างราคาจากแรงซื้อรุนแรงใน TF ใหญ่</li>
+        </ul>
+        <p>กาง Fibonacci จาก Swing Low ล่าสุดขึ้นไปหา Swing High ล่าสุด เพื่อแบ่งโซน:</p>
+        <div class="zone-bar">
+          <div class="premium">Premium Zone (เหนือ 0.5) — ห้าม Buy</div>
+          <div class="discount">Discount Zone (ต่ำกว่า 0.5) — เหมาะ Buy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot"></div>
+      <div>
+        <h3>ขั้นตอนที่ 2 · รอราคา "ล่าสภาพคล่อง" (Liquidity Sweep)</h3>
+        <p><b>เงื่อนไขเหล็ก:</b> ห้ามเข้าเทรดหากราคายังไม่ลงมากวาดสภาพคล่อง (Sweep) ก่อน</p>
+        <p>ต้องรอราคาย่อตัวต่ำกว่า 0.5 (เข้าสู่ Discount Zone) แล้ววิ่งลงทุบทะลุ Low เก่า (SSL)
+        หรือจิ้มไส้เทียนใส่ FVG/Order Block ของ TF ใหญ่ เพื่อกิน Stop Loss ของคนอื่นก่อน</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="dot"></div>
+      <div>
+        <h3>ขั้นตอนที่ 3 · ย่อยกราฟลงมาที่ TF 5 นาที หาจุดสะบัดตัว (Confirmation)</h3>
+        <p>เมื่อราคาแตะโซนล่าสภาพคล่องแล้ว เปิดกราฟ TF 5 นาที รอสัญญาณ 2 อย่าง:</p>
+        <ul>
+          <li><b>Liquidity Sweep ใน TF ย่อย:</b> แท่งเทียน 5 นาทีทิ้งไส้ยาวกวาด Low ก่อนหน้า แล้วดึงกลับเร็ว</li>
+          <li><b>CHoCH / MSS (Change of Character / Market Structure Shift):</b> แรงซื้อคืนทะลุ High ล่าสุดของ TF 5 นาที พร้อมปิดเนื้อเทียนเหนือ High นั้น</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Lesson 3 ============ -->
+  <section id="entry">
+    <div class="kicker"><span class="num">3</span><h2>จุดเข้าเทรด (Entry) ด้วย OTE</h2><span class="lesson-tag">บทที่ 3</span></div>
+    <p style="color:var(--muted);font-size:13.5px;">เมื่อเกิด CHoCH ใน TF 5 นาทีแล้ว ลาก Fibonacci จาก Swing Low ที่เพิ่งกวาด Liquidity
+    ขึ้นไปหา Swing High ที่เพิ่งทำ CHoCH</p>
+    <p style="color:var(--text);font-size:14px;margin-top:10px;">
+      <b style="color:var(--gold-bright);">จุดเข้าซื้อ:</b> วาง Buy Limit ที่ระดับ <b>0.705</b> (ICT OTE) หรือคร่อมระหว่าง <b>0.618–0.79</b>
+      — ส่วนใหญ่บริเวณนี้จะมี Order Block (OB) หรือ FVG ของ TF 5 นาทีซ้อนทับพอดี
+    </p>
+  </section>
+
+  <!-- ============ Lesson 4 ============ -->
+  <section id="tpsl">
+    <div class="kicker"><span class="num">4</span><h2>ตั้ง TP / SL รีด R:R ยาวๆ</h2><span class="lesson-tag">บทที่ 4</span></div>
+    <p style="color:var(--muted);font-size:13.5px;">เข้าเทรดในจุดที่คมที่สุดของ TF 5 นาที แต่เล่นตามทิศทางรอบใหญ่ของ H1/H4 — จึงวาง SL แคบ
+    แต่รันกำไร TP ได้ไกล (มักได้ R:R ระดับ 1:5 ถึง 1:10+ <i>เมื่อ setup เป็นไปตามแผน</i>)</p>
+
+    <p style="margin-top:16px;"><b style="color:var(--gold-bright);">Stop Loss:</b> วางใต้ Swing Low ล่าสุดของ TF 5 นาที (จุดที่กวาด Liquidity ไปแล้ว) เผื่อสเปรด 3–5 pips</p>
+
+    <div class="tp-grid">
+      <div class="tp-card"><div class="tag">TP 1</div><p>Fibonacci extension -0.27 หรือ -0.618 ของรอบ 5 นาที — เก็บกำไรบางส่วน / เบรกอีเวน</p></div>
+      <div class="tp-card"><div class="tag">TP 2</div><p>แนวต้านเดิม / High เดิมของ TF ใหญ่ (H1/H4 BSL) — จุดที่มี Stop ฝั่ง Sell กองอยู่</p></div>
+      <div class="tp-card"><div class="tag">TP 3</div><p>พื้นที่ Premium FVG ของ TF ใหญ่ที่ยังไม่เคยถูกทดสอบ (Unmitigated FVG)</p></div>
+    </div>
+  </section>
+
+  <!-- ============ Checklist ============ -->
+  <section id="checklist">
+    <div class="kicker"><span class="num">5</span><h2>เช็คลิสต์ก่อนเข้าเทรด</h2><span class="lesson-tag">บทที่ 5</span></div>
+    <ul class="checklist">
+      <li><div class="box"></div><div><b>Trend Check</b> — <span class="desc">TF ใหญ่เป็นเทรนด์อะไร? เข้าตามเทรนด์หลักเท่านั้น</span></div></li>
+      <li><div class="box"></div><div><b>Liquidity Check</b> — <span class="desc">ราคากวาดเลเยอร์ SSL/BSL ของคนอื่นแล้วหรือยัง? ถ้ายัง ห้ามเข้า</span></div></li>
+      <li><div class="box"></div><div><b>Value Check</b> — <span class="desc">ราคาอยู่ใน Discount (สำหรับ Buy) หรือ Premium (สำหรับ Sell) หรือยัง?</span></div></li>
+      <li><div class="box"></div><div><b>Confirmation Check</b> — <span class="desc">TF 5 นาทีเกิด CHoCH และทิ้ง FVG/OB ไว้หรือไม่?</span></div></li>
+      <li><div class="box"></div><div><b>Entry Check</b> — <span class="desc">ราคาย่อมาถึงระดับ OTE (0.618–0.79) หรือไม่?</span></div></li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="disclaimer">
+      <b>คำเตือนความเสี่ยง:</b> เนื้อหาในแอปนี้เป็นการอธิบายหลักการวิเคราะห์ทางเทคนิค (SMC/ICT/Fibonacci)
+      เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน การเทรดมีความเสี่ยงสูงและอาจสูญเสียเงินทุนทั้งหมด
+      ตัวเลข R:R ที่กล่าวถึงเป็นทฤษฎีของระบบ ไม่ใช่ผลลัพธ์ที่รับประกันได้ โปรดบริหารความเสี่ยงและขนาดไม้ด้วยดุลพินิจของคุณเอง
+    </div>
+    <div class="foot-note">JSD HUNTER — พลิกชีวิตด้วยกราฟ</div>
+  </footer>
+</div>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(console.error);
+  });
+}
+</script>
+</body>
+</html>
